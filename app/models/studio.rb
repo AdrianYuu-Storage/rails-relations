@@ -1,3 +1,15 @@
+# == Schema Information
+#
+# Table name: studios
+#
+#  id           :integer          not null, primary key
+#  name         :string
+#  founded_year :integer
+#  headquarters :string
+#  created_at   :datetime         not null
+#  updated_at   :datetime         not null
+#
+
 class Studio < ApplicationRecord
   has_many :animes, dependent: :destroy
 
