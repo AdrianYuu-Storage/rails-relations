@@ -11,7 +11,11 @@ RSpec.describe Studio, type: :model do
     should validate_presence_of(:name)
     should validate_uniqueness_of(:name)
     should validate_presence_of(:founded_year)
-    should validate_numericality_of(:founded_year).only_integer
+    should validate_numericality_of(:founded_year).only_integer.is_less_than_or_equal_to(Date.current.year)
     should validate_presence_of(:headquarters)
+  end
+
+  it 'has associations' do
+    should have_many(:animes).dependent(:destroy)
   end
 end
