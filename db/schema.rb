@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_21_120400) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_21_120500) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -25,6 +25,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_21_120400) do
     t.index ["studio_id"], name: "index_animes_on_studio_id"
   end
 
+  create_table "characters", force: :cascade do |t|
+    t.bigint "anime_id"
+    t.datetime "created_at", null: false
+    t.string "description"
+    t.string "name"
+    t.datetime "updated_at", null: false
+    t.index ["anime_id"], name: "index_characters_on_anime_id"
+  end
+
   create_table "studios", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.integer "founded_year"
@@ -34,4 +43,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_21_120400) do
   end
 
   add_foreign_key "animes", "studios"
+  add_foreign_key "characters", "animes"
 end

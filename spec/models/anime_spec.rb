@@ -19,5 +19,6 @@ RSpec.describe Anime, type: :model do
 
   it 'has associations' do
     should belong_to(:studio)
+    should have_many(:characters).dependent(:destroy)
   end
 end
