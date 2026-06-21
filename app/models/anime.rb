@@ -11,6 +11,10 @@
 #  created_at     :datetime         not null
 #  updated_at     :datetime         not null
 #
+# Indexes
+#
+#  index_animes_on_studio_id  (studio_id)
+#
 
 class Anime < ApplicationRecord
   belongs_to :studio
