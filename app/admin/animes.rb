@@ -13,7 +13,7 @@ ActiveAdmin.register Anime do
     end
     f.actions do
       f.action :submit
-      f.cancel_link admin_studio_path(resource.studio)
+      f.cancel_link admin_studio_path(anime.studio)
     end
   end
 
